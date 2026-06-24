@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile - HAR System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+
+body{
+    margin:0;
+    padding-top:70px;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(-45deg,#5f2c82,#49a09d,#6a11cb,#2575fc);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    color:white;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:70px;
+    padding:0 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(15px);
+    z-index:999;
+    box-sizing:border-box; 
+}
+nav div{
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+
+.main{
+    display:flex;
+    height:100vh;
+}
+
+
+.left{
+    width:50%;
+    padding:70px;
+}
+
+
+.right{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+.card{
+    width:360px;
+    padding:30px;
+    border-radius:25px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+}
+
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:none;
+}
+
+
+button{
+    width:100%;
+    padding:12px;
+    background:#ffd369;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+
+.title{
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.message{
+    color:#00ff9d;
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h3>🤖 HUMAN ACTIVITY RECOGNITION SYSTEM</h3>
+    
+    <div><a href="/camera/">Live Camera</a>
+        <a href="/">Home</a>
+        <a href="/predict/">Prediction</a>
+        <a href="/about/">About</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</nav>
+
+<div class="main">
+
+
+<div class="left">
+
+<h1>Welcome, {{ request.user.username }} 👋</h1>
+
+<p>Email: {{ request.user.email }}</p>
+
+<p>
+You can update your profile details and change your password securely.
+</p>
+
+</div>
+
+
+<div class="right">
+
+<div class="card">
+
+<div class="title">Update Profile</div>
+
+<form method="POST">
+{% csrf_token %}
+
+<input name="username" value="{{ request.user.username }}" required>
+<input name="email" value="{{ request.user.email }}" required>
+
+<button name="update_profile">Update</button>
+
+</form>
+
+<hr>
+
+
+<div class="title">Change Password 🔐</div>
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="password" name="old_password" placeholder="Old Password" required>
+<input type="password" name="new_password" placeholder="New Password" required>
+
+<button name="change_password">Change Password</button>
+
+</form>
+
+{% if message %}
+<p class="message">{{ message }}</p>
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

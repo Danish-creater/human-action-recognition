@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HAR</title>
+
+<style>
+body { margin:0; font-family:sans-serif; }
+
+nav {
+    display:flex;
+    justify-content:space-between;
+    padding:15px 40px;
+    background: linear-gradient(90deg,#1e3c72,#2a5298);
+    color:white;
+}
+
+nav a {
+    color:white;
+    margin:10px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover {
+    color:#ffcc00;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div>🤖 HAR System</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/predict/">Prediction</a>
+        <a href="/profile/">Profile</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

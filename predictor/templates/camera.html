@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title></title>
+
+<style>
+
+
+body{
+    margin:0;
+    padding-top:80px;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(-45deg,#5f2c82,#49a09d,#6a11cb,#2575fc);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    color:white;
+    overflow:hidden;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(20px);
+    box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+nav h3{margin:0}
+
+
+.back-btn{
+    padding:8px 10px;
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    background:linear-gradient(45deg,#00ffcc,#00c6ff);
+    box-shadow:0 0 12px rgba(0,255,255,0.7);
+    transition:0.3s;
+    margin-right: 200px;
+}
+.back-btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 25px rgba(0,255,255,1);
+}
+
+
+.container{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+    padding:30px;
+}
+
+
+.camera-box{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:25px;
+    text-align:center;
+    backdrop-filter:blur(20px);
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+    transition:0.4s;
+}
+.camera-box:hover{
+    transform:scale(1.02);
+    box-shadow:0 0 40px rgba(0,255,255,0.5);
+}
+
+.camera-box img{
+    border-radius:15px;
+    transition:0.4s;
+}
+.camera-box img:hover{
+    transform:scale(1.01);
+    box-shadow:0 0 25px rgba(0,255,255,0.6);
+}
+
+
+.result-box{
+    margin-top:15px;
+    padding:18px;
+    border-radius:15px;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    font-size:26px;
+    font-weight:bold;
+    letter-spacing:1px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{box-shadow:0 0 10px rgba(0,114,255,0.5);}
+    to{box-shadow:0 0 30px rgba(0,114,255,1);}
+}
+
+
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:20px;
+    padding:2px;
+    background:linear-gradient(45deg,#00ffcc,#00c6ff,#ff00ff);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    opacity:0;
+    transition:0.4s;
+}
+
+.card:hover::before{
+    opacity:1;
+}
+
+.card:hover{
+    transform:translateY(-6px) scale(1.02);
+    box-shadow:0 0 35px rgba(0,255,255,0.5);
+}
+
+
+.value{
+    font-size:26px;
+    font-weight:bold;
+    margin-top:10px;
+    animation:pop 0.6s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0.8);opacity:0.5;}
+    to{transform:scale(1);opacity:1;}
+}
+
+/* 🔥 alert glow */
+.alert-box{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#ff4d4d;
+    padding:15px 25px;
+    border-radius:12px;
+    display:none;
+    font-weight:bold;
+    box-shadow:0 0 20px rgba(255,0,0,0.7);
+    animation:alertGlow 1s infinite alternate;
+}
+
+@keyframes alertGlow{
+    from{box-shadow:0 0 10px red;}
+    to{box-shadow:0 0 30px red;}
+}
+
+
+button{
+    position:fixed;
+    top:10px;
+    right:10px;
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,#00ffcc,#00c6ff);
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 15px rgba(0,255,255,0.6);
+    transition:0.3s;
+}
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 30px rgba(0,255,255,1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="alert-box" id="alertBox">
+⚠️ You are inactive! Move your body 🏃
+</div>
+
+<button onclick="enableSound()">🔊 Enable Sound</button>
+
+<audio id="alertSound">
+    <source src="https://www.soundjay.com/buttons/beep-07.mp3">
+</audio>
+
+<nav>
+    🤖 HUMAN ACTIVITY RECOGNITION SYSTEM
+    <a href="/" class="back-btn">⬅ Back to Home</a>
+</nav>
+
+<div class="container">
+
+    <div class="camera-box">
+        <h2>Live Camera</h2>
+        <img src="/camera_feed/" width="100%">
+
+        <div class="result-box" id="activityBox">
+            Detecting...
+        </div>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="card">
+            ❤️ Heart Rate
+            <div class="value" id="heart">--</div>
+        </div>
+<br><br><br>
+        <div class="card">
+            🚶 Steps
+            <div class="value" id="steps">--</div>
+        </div>
+<br><br><br>
+        <div class="card">
+            🔥 Calories
+            <div class="value" id="calories">--</div>
+        </div>
+<br><br>br
+        <div class="card">
+            🧠 Health Status
+            <div class="value" id="status">Checking...</div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let sittingTime = 0;
+let soundEnabled = false;
+
+function enableSound(){
+    soundEnabled = true;
+    alert("Sound Enabled 🔊");
+}
+
+setInterval(()=>{
+    fetch("/get_action/")
+    .then(res => res.json())
+    .then(data => {
+
+        let act = data.action.value;
+
+        document.getElementById("activityBox").innerText = act;
+
+        let heart = 70 + Math.floor(Math.random()*15);
+        let steps = 0 + Math.floor(Math.random()*0);
+        let calories = 300 + Math.floor(Math.random()*150);
+
+        document.getElementById("heart").innerText = heart + " BPM";
+        document.getElementById("steps").innerText = steps;
+        document.getElementById("calories").innerText = calories + " kcal";
+
+        if(act == "Walking"){
+            document.getElementById("status").innerText = "Healthy 💪";
+            sittingTime = 0;
+        }
+        else if(act == "Sitting"){
+            document.getElementById("status").innerText = "Inactive ⚠️";
+            sittingTime++;
+        }
+        else{
+            document.getElementById("status").innerText = "Stable ✅";
+            sittingTime = 0;
+        }
+
+        if(sittingTime >= 10){
+            document.getElementById("alertBox").style.display = "block";
+
+            if(soundEnabled){
+                document.getElementById("alertSound").play();
+            }
+
+            setTimeout(()=>{
+                document.getElementById("alertBox").style.display = "none";
+            },3000);
+
+            sittingTime = 0;
+        }
+
+    });
+},1000);
+
+</script>
+</body>
+</html>
